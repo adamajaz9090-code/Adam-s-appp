@@ -2,13 +2,13 @@
   "name": "fitpro-app",
   "version": "1.0.0",
   "private": true,
-  "description": "FITPRO responsive gym and fitness web app packaged with Capacitor",
+  "description": "FITPRO responsive gym and fitness web app packaged with Capacitor 7",
   "scripts": {
     "build": "rm -rf www && mkdir -p www/assets && cp index.html style.css app.js www/ && cp -r assets/. www/assets/"
   },
   "dependencies": {
-    "@capacitor/android": "^6.2.0",
-    "@capacitor/cli": "^6.2.0",
-    "@capacitor/core": "^6.2.0"
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
   }
 }

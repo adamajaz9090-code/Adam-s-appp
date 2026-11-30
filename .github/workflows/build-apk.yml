@@ -19,32 +19,69 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Setup Java 17 (Temurin)
+      - name: Setup Java 21 (Temurin)
         uses: actions/setup-java@v4
         with:
           distribution: "temurin"
-          java-version: "17"
+          java-version: "21"
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
 
       - name: Install dependencies and build web assets
         run: |
           npm install
           npm run build
 
-      - name: Initialize and sync Capacitor Android
+      - name: Generate and sync Capacitor Android project
         run: |
           if [ ! -d "android" ]; then
             npx cap add android
           fi
           npx cap sync android
 
+      - name: Force Android SDK 35 and debug signing config
+        run: |
+          node -e '
+            const fs = require("fs");
+
+            const varsPath = "android/variables.gradle";
+            if (fs.existsSync(varsPath)) {
+              let vars = fs.readFileSync(varsPath, "utf8");
+              vars = vars.replace(/minSdkVersion\s*=\s*\d+/g, "minSdkVersion = 23");
+              vars = vars.replace(/compileSdkVersion\s*=\s*\d+/g, "compileSdkVersion = 35");
+              vars = vars.replace(/targetSdkVersion\s*=\s*\d+/g, "targetSdkVersion = 35");
+              fs.writeFileSync(varsPath, vars);
+            }
+
+            const appGradlePath = "android/app/build.gradle";
+            let gradle = fs.readFileSync(appGradlePath, "utf8");
+            gradle = gradle.replace(/(compileSdk(?:Version)?)\s+[^\r\n]+/g, "compileSdkVersion 35");
+            gradle = gradle.replace(/(minSdk(?:Version)?)\s+[^\r\n]+/g, "minSdkVersion 23");
+            gradle = gradle.replace(/(targetSdk(?:Version)?)\s+[^\r\n]+/g, "targetSdkVersion 35");
+
+            if (/buildTypes\s*\{[\s\S]*?debug\s*\{/.test(gradle)) {
+              if (!/debug\s*\{[\s\S]*?signingConfig\s+signingConfigs\.debug/.test(gradle)) {
+                gradle = gradle.replace(/debug\s*\{/, "debug {\n            signingConfig signingConfigs.debug");
+              }
+            } else {
+              gradle = gradle.replace(/buildTypes\s*\{/, "buildTypes {\n        debug {\n            signingConfig signingConfigs.debug\n        }");
+            }
+            fs.writeFileSync(appGradlePath, gradle);
+          '
+
       - name: Build Debug APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Verify APK signature
+        run: |
+          SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          "$SDK_DIR/build-tools/35.0.0/apksigner" verify --print-certs android/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload app-debug.apk Artifact
         uses: actions/upload-artifact@v4
