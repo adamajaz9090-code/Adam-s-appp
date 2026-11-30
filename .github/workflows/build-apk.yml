@@ -1,22 +1,25 @@
-name: Build FITPRO Android APK (Capacitor)
+name: Build FITPRO Android APK
 
 on:
   push:
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
   build-apk:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
-      - name: Setup Java 17
+      - name: Setup Java 17 (Temurin)
         uses: actions/setup-java@v4
         with:
           distribution: "temurin"
@@ -25,19 +28,21 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Prepare Web Assets and Capacitor Android Project
-        working-directory: web
+      - name: Install dependencies and build web assets
         run: |
           npm install
           npm run build
+
+      - name: Initialize and sync Capacitor Android
+        run: |
           if [ ! -d "android" ]; then
             npx cap add android
           fi
           npx cap sync android
 
       - name: Build Debug APK
-        working-directory: web/android
         run: |
+          cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
@@ -45,5 +50,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: app-debug-apk
-          path: web/android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
