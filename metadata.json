@@ -1,0 +1,6 @@
+{
+  "name": "FITPRO",
+  "description": "Modern gym & fitness app with structured workouts, nutrition tracking, progress analytics, and an AI fitness trainer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

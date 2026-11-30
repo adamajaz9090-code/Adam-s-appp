@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FITPRO</string>
+    <string name="app_tagline">TRAIN PRECISION. OWN EVERY REP.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_workouts">Workouts</string>
+    <string name="nav_ai_coach">AI Coach</string>
+    <string name="nav_nutrition">Nutrition</string>
+    <string name="nav_progress">Progress</string>
+    <string name="auth_sign_in">Sign In</string>
+    <string name="auth_sign_up">Create Account</string>
+    <string name="auth_google_local_btn">Quick Start with Google Profile</string>
+    <string name="ai_offline_notice">Offline Sample Coach Mode: Live Gemini AI coaching requires enabling Firebase AI Logic. Responses below are structured offline fitness guidance.</string>
+    <string name="export_apk_title">Download / Export APK</string>
+    <string name="export_icon_title">Save Transparent PNG Logo</string>
+</resources>

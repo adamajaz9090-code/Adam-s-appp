@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FITPRO — Gym &amp; Fitness</title>
+  <link rel="icon" type="image/png" href="assets/fitpro-logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/fitpro-logo.png" alt="FITPRO Logo" class="brand-logo" />
+        <div>
+          <span class="brand-kicker">PRECISION TRAINING</span>
+          <h1 class="brand-name">FITPRO</h1>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" title="Toggle Dark/Light Theme">Theme</button>
+      </div>
+    </header>
+
+    <main class="main-content" id="mainContent">
+      <!-- HOME -->
+      <section class="tab-panel active" id="panel-home">
+        <div class="hero-card">
+          <span class="pill">DAILY WORKOUT PLAN</span>
+          <h2 id="todayWorkoutTitle">Chest Power &amp; Sculpt</h2>
+          <p id="todayWorkoutMeta">Chest • Intermediate • 35 min • ~290 kcal</p>
+          <button id="quickStartBtn" class="primary-btn" type="button">Quick-Start Workout</button>
+        </div>
+
+        <div class="card">
+          <h3>Daily Activity</h3>
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <span class="metric-label">Calories Burned</span>
+              <strong class="metric-value accent" id="calBurnedVal">0</strong>
+              <span class="metric-sub">/ 550 kcal</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Workout Time</span>
+              <strong class="metric-value" id="activeMinsVal">0m</strong>
+              <span class="metric-sub">/ 45m goal</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">Steps</span>
+              <strong class="metric-value cyan" id="stepsVal">0</strong>
+              <span class="metric-sub">/ 10,000</span>
+            </div>
+          </div>
+          <div class="step-actions">
+            <button class="secondary-btn" type="button" data-add-steps="500">+500 Steps</button>
+            <button class="secondary-btn" type="button" data-add-steps="2000">+2,000 Steps</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Weekly Progress</h3>
+          <p class="muted" id="weeklySummaryText">0 of 4 workouts completed this week</p>
+          <div class="progress-track">
+            <div class="progress-fill" id="weeklyProgressFill" style="width: 0%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORKOUTS -->
+      <section class="tab-panel" id="panel-workouts">
+        <div class="card">
+          <input id="workoutSearchInput" class="text-input" type="search" placeholder="Search workouts or muscle groups..." />
+          <div class="chip-row" id="levelChips">
+            <button class="chip active" data-level="ALL" type="button">All Levels</button>
+            <button class="chip" data-level="Beginner" type="button">Beginner</button>
+            <button class="chip" data-level="Intermediate" type="button">Intermediate</button>
+            <button class="chip" data-level="Advanced" type="button">Advanced</button>
+          </div>
+          <div class="chip-row" id="modeChips">
+            <button class="chip active" data-mode="ALL" type="button">Home &amp; Gym</button>
+            <button class="chip" data-mode="Home" type="button">Home</button>
+            <button class="chip" data-mode="Gym" type="button">Gym</button>
+          </div>
+        </div>
+
+        <div id="activePlayerCard" class="card hidden">
+          <div class="row-between">
+            <div>
+              <span class="pill">LIVE SESSION</span>
+              <h3 id="playerTitle">Active Workout</h3>
+            </div>
+            <strong class="mono-timer" id="workoutTimerDisplay">00:00</strong>
+          </div>
+          <p class="muted" id="playerExerciseName">Push-Ups — 3 × 12-15</p>
+          <div class="row-between rest-box">
+            <div>
+              <span class="metric-label">Rest Timer</span>
+              <strong class="mono-timer accent" id="restTimerDisplay">Ready</strong>
+            </div>
+            <div class="row-gap">
+              <button id="startRestBtn" class="secondary-btn" type="button">Rest 60s</button>
+              <button id="skipRestBtn" class="secondary-btn" type="button">Skip</button>
+            </div>
+          </div>
+          <div class="row-gap">
+            <button id="completeWorkoutBtn" class="primary-btn" type="button">Complete &amp; Save</button>
+            <button id="cancelWorkoutBtn" class="secondary-btn" type="button">Cancel</button>
+          </div>
+        </div>
+
+        <div id="workoutList" class="stack"></div>
+      </section>
+
+      <!-- AI COACH -->
+      <section class="tab-panel" id="panel-coach">
+        <div class="notice-banner">
+          Offline Sample Coach Mode: Connect Firebase AI Logic for live cloud Gemini responses.
+        </div>
+        <div class="card chat-feed" id="chatFeed">
+          <div class="chat-bubble bot">
+            Welcome to FITPRO Coach. Ask about workout splits, exercise form, recovery days, or consistency.
+          </div>
+        </div>
+        <div class="chip-row">
+          <button class="chip quick-prompt" type="button">Recommend a workout</button>
+          <button class="chip quick-prompt" type="button">Explain Squat form</button>
+          <button class="chip quick-prompt" type="button">Recovery day advice</button>
+        </div>
+        <form id="coachForm" class="composer">
+          <input id="coachInput" class="text-input" type="text" placeholder="Ask FITPRO Coach..." required />
+          <button class="primary-btn compact" type="submit">Send</button>
+        </form>
+      </section>
+
+      <!-- NUTRITION -->
+      <section class="tab-panel" id="panel-nutrition">
+        <div class="card">
+          <h3>Daily Fuel &amp; Macros</h3>
+          <p class="accent-text"><strong id="calsTotalVal">0</strong> / 2,200 kcal</p>
+          <div class="metrics-grid">
+            <div class="metric-box"><span class="metric-label">Protein</span><strong id="proVal">0g</strong></div>
+            <div class="metric-box"><span class="metric-label">Carbs</span><strong id="carbVal">0g</strong></div>
+            <div class="metric-box"><span class="metric-label">Fat</span><strong id="fatVal">0g</strong></div>
+          </div>
+        </div>
+
+        <div class="card row-between">
+          <div>
+            <h3>Water Intake</h3>
+            <p class="cyan"><strong id="waterVal">0</strong> / 2,500 ml</p>
+          </div>
+          <div class="row-gap">
+            <button class="secondary-btn" type="button" data-water="250">+250ml</button>
+            <button class="primary-btn compact" type="button" data-water="500">+500ml</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Healthy Food Database</h3>
+          <div id="foodList" class="stack"></div>
+        </div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section class="tab-panel" id="panel-progress">
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <h3>Body Weight Tracking</h3>
+              <p class="accent-text">Current: <strong id="currentWeightVal">74.5 kg</strong></p>
+            </div>
+            <form id="weightForm" class="row-gap">
+              <input id="weightInput" class="text-input small-input" type="number" step="0.1" placeholder="kg" required />
+              <button class="primary-btn compact" type="submit">Log</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Workout History</h3>
+          <div id="historyList" class="stack"></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button class="nav-btn active" data-tab="home" type="button">Home</button>
+      <button class="nav-btn" data-tab="workouts" type="button">Workouts</button>
+      <button class="nav-btn" data-tab="coach" type="button">Coach</button>
+      <button class="nav-btn" data-tab="nutrition" type="button">Nutrition</button>
+      <button class="nav-btn" data-tab="progress" type="button">Progress</button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
